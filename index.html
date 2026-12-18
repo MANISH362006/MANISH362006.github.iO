@@ -3,960 +3,540 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Manish R — AI/ML Engineer</title>
+<title>Manish R — Physics-Informed ML &amp; Graph Neural Networks</title>
+<meta name="claude:search" content="Personal portfolio site for Manish R, a final-year computer science student working on physics-informed machine learning and graph neural networks. Dark navy single-page site with an interactive canvas demo where a slider rewires graph edges and shows edge homophily collapsing. Research cards each have a limitations button that reveals what the work does not establish, plus publications, patents, experience and contact sections. An academic research portfolio or CV website.">
+<meta name="description" content="Final-year CS (AI &amp; ML) student. Physics-informed machine learning, graph neural networks, and honest evaluation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#070A12; --surface:#0E1422; --surface2:#151D30; --border:#1E2A42;
+  --accent:#4FD1C5; --accent2:#A78BFA; --warn:#F6AD55; --good:#68D391;
+  --text:#E6EDF6; --muted:#8095B0; --dim:#5A6B86;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1060px;margin:0 auto;padding:0 1.5rem}
 
-  :root {
-    --bg: #0A0E1A;
-    --surface: #111827;
-    --surface2: #1a2235;
-    --border: #1e2d45;
-    --accent: #00E5FF;
-    --accent2: #7C3AED;
-    --text: #E2E8F0;
-    --muted: #64748B;
-    --mono: 'JetBrains Mono', monospace;
-    --sans: 'Inter', sans-serif;
-  }
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(7,10,18,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);height:58px}
+.nav-in{max-width:1060px;margin:0 auto;padding:0 1.5rem;height:100%;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.06em}
+.nav-logo b{color:var(--text);font-weight:500}
+.nav-links{display:flex;gap:1.6rem}
+.nav-links a{font-size:12px;color:var(--muted);text-decoration:none;letter-spacing:.09em;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--accent)}
 
-  html { scroll-behavior: smooth; }
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;padding:7rem 0 4rem;position:relative;overflow:hidden}
+.grid-bg{position:absolute;inset:0;z-index:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:64px 64px;opacity:.22;mask-image:radial-gradient(ellipse 80% 60% at 50% 40%,#000 40%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 40%,#000 40%,transparent 100%);pointer-events:none}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr 440px;gap:3.5rem;align-items:center;width:100%}
+.eyebrow{font-family:var(--mono);font-size:11.5px;color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin-bottom:1.1rem}
+h1{font-size:clamp(2.3rem,5.2vw,3.7rem);font-weight:600;line-height:1.08;letter-spacing:-.025em;margin-bottom:1.1rem}
+h1 em{font-style:normal;color:var(--accent)}
+.hero-tag{font-size:1.04rem;color:var(--muted);max-width:480px;margin-bottom:1.3rem;line-height:1.75}
+.hero-note{font-family:var(--mono);font-size:12px;color:var(--dim);max-width:460px;margin-bottom:2rem;border-left:2px solid var(--border);padding-left:.85rem;line-height:1.7}
+.ctas{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{padding:.62rem 1.3rem;border-radius:7px;font-size:13.5px;font-weight:500;text-decoration:none;display:inline-block;transition:all .2s;letter-spacing:.01em}
+.btn-p{background:var(--accent);color:#06231F;font-weight:600}
+.btn-p:hover{filter:brightness(1.12)}
+.btn-o{border:1px solid var(--border);color:var(--text)}
+.btn-o:hover{border-color:var(--accent);color:var(--accent)}
 
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--sans);
-    font-size: 15px;
-    line-height: 1.7;
-    overflow-x: hidden;
-  }
+/* GRAPH DEMO */
+.demo{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.1rem;position:relative}
+.demo-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.5rem}
+.demo-title{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.1em;text-transform:uppercase}
+.demo-sub{font-size:11px;color:var(--dim);font-family:var(--mono)}
+#graphCanvas{display:block;width:100%;height:auto;border-radius:8px;background:#060910;cursor:crosshair}
+.demo-ctrl{margin-top:.85rem}
+.demo-row{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:.4rem}
+.demo-row b{color:var(--text);font-weight:500}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:4px;border-radius:2px;background:var(--surface2);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);cursor:pointer;border:2px solid var(--bg)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--accent);cursor:pointer;border:2px solid var(--bg)}
+.demo-foot{font-size:11px;color:var(--dim);margin-top:.7rem;line-height:1.6}
 
-  /* NAV */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    background: rgba(10,14,26,0.85);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-    padding: 0 2rem;
-    height: 56px;
-    display: flex; align-items: center; justify-content: space-between;
-  }
-  .nav-logo {
-    font-family: var(--mono);
-    font-size: 14px;
-    color: var(--accent);
-    letter-spacing: 0.05em;
-  }
-  .nav-links { display: flex; gap: 2rem; }
-  .nav-links a {
-    font-size: 13px;
-    color: var(--muted);
-    text-decoration: none;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--accent); }
+/* STATS */
+.stats{border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--surface);padding:1.9rem 0}
+.stats-in{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;max-width:1060px;margin:0 auto;padding:0 1.5rem}
+.stat{text-align:center}
+.stat-n{font-family:var(--mono);font-size:1.95rem;font-weight:700;color:var(--accent);display:block;line-height:1.2}
+.stat-l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;margin-top:.3rem;line-height:1.4}
 
-  /* HERO */
-  #hero {
-    min-height: 100vh;
-    display: flex; align-items: center;
-    padding: 6rem 2rem 4rem;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero-grid {
-    max-width: 1100px; margin: 0 auto; width: 100%;
-    display: grid; grid-template-columns: 1fr 420px; gap: 4rem; align-items: center;
-  }
-  .eyebrow {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--accent);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    margin-bottom: 1.25rem;
-  }
-  h1 {
-    font-size: clamp(2.5rem, 5vw, 4rem);
-    font-weight: 600;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    margin-bottom: 1rem;
-  }
-  h1 span { color: var(--accent); }
-  .hero-tagline {
-    font-size: 1.1rem;
-    color: var(--muted);
-    max-width: 460px;
-    margin-bottom: 2rem;
-    line-height: 1.8;
-  }
-  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
-  .btn-primary {
-    background: var(--accent);
-    color: #0A0E1A;
-    padding: 0.65rem 1.5rem;
-    border-radius: 6px;
-    font-weight: 600;
-    font-size: 14px;
-    text-decoration: none;
-    letter-spacing: 0.02em;
-    transition: opacity 0.2s;
-    display: inline-block;
-  }
-  .btn-primary:hover { opacity: 0.85; }
-  .btn-outline {
-    border: 1px solid var(--border);
-    color: var(--text);
-    padding: 0.65rem 1.5rem;
-    border-radius: 6px;
-    font-size: 14px;
-    text-decoration: none;
-    transition: border-color 0.2s;
-    display: inline-block;
-  }
-  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+/* SECTIONS */
+section{padding:4.5rem 0}
+.sec-label{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin-bottom:.45rem}
+h2{font-size:1.85rem;font-weight:600;letter-spacing:-.02em;margin-bottom:.6rem}
+.sec-intro{color:var(--muted);font-size:14.5px;max-width:620px;margin-bottom:2.4rem;line-height:1.75}
 
-  /* RADAR CANVAS */
-  .radar-wrap {
-    display: flex; align-items: center; justify-content: center;
-    position: relative;
-  }
-  #radarCanvas { display: block; }
+/* RESEARCH CARDS */
+.rcard{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.7rem;margin-bottom:1.1rem;position:relative;overflow:hidden;transition:border-color .22s,transform .22s}
+.rcard:hover{border-color:#2B3C5C;transform:translateY(-2px)}
+.rcard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.rc1::before{background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.rc2::before{background:var(--good)}
+.rc3::before{background:var(--warn)}
+.rtop{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:.85rem}
+.pill{font-family:var(--mono);font-size:10.5px;padding:3px 9px;border-radius:4px;letter-spacing:.06em;font-weight:500;border:1px solid}
+.p-teal{background:rgba(79,209,197,.1);color:var(--accent);border-color:rgba(79,209,197,.26)}
+.p-purple{background:rgba(167,139,250,.12);color:var(--accent2);border-color:rgba(167,139,250,.3)}
+.p-green{background:rgba(104,211,145,.1);color:var(--good);border-color:rgba(104,211,145,.26)}
+.p-warn{background:rgba(246,173,85,.1);color:var(--warn);border-color:rgba(246,173,85,.26)}
+.p-dim{background:var(--surface2);color:var(--muted);border-color:var(--border)}
+.rtitle{font-size:1.18rem;font-weight:600;letter-spacing:-.01em;margin-bottom:.3rem}
+.rsub{font-family:var(--mono);font-size:11.5px;color:var(--accent);margin-bottom:.8rem;letter-spacing:.03em}
+.rbody{color:var(--muted);font-size:14px;line-height:1.75;margin-bottom:1rem}
+.rbody strong{color:var(--text);font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:1rem}
+.tag{font-family:var(--mono);font-size:10.5px;color:var(--muted);background:var(--surface2);padding:3px 9px;border-radius:4px;border:1px solid var(--border)}
+.rlinks{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.rlink{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:500;padding:.42rem .9rem;border-radius:6px;text-decoration:none;background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--text);transition:all .2s}
+.rlink:hover{border-color:var(--accent);color:var(--accent)}
+.disclose{background:none;border:1px dashed var(--border);color:var(--dim);font-family:var(--mono);font-size:11.5px;padding:.42rem .9rem;border-radius:6px;cursor:pointer;transition:all .2s;letter-spacing:.03em}
+.disclose:hover{border-color:var(--warn);color:var(--warn)}
+.limits{display:none;margin-top:1rem;padding:1rem 1.1rem;background:#0A0F1C;border:1px solid var(--border);border-left:2px solid var(--warn);border-radius:0 8px 8px 0}
+.limits.open{display:block}
+.limits h4{font-family:var(--mono);font-size:10.5px;color:var(--warn);letter-spacing:.11em;text-transform:uppercase;margin-bottom:.6rem;font-weight:500}
+.limits ul{list-style:none}
+.limits li{font-size:13px;color:var(--muted);line-height:1.7;padding-left:1rem;position:relative;margin-bottom:.4rem}
+.limits li::before{content:'—';position:absolute;left:0;color:var(--dim)}
 
-  /* GRID BG */
-  .grid-bg {
-    position: absolute; inset: 0; z-index: 0;
-    background-image:
-      linear-gradient(var(--border) 1px, transparent 1px),
-      linear-gradient(90deg, var(--border) 1px, transparent 1px);
-    background-size: 60px 60px;
-    opacity: 0.3;
-    pointer-events: none;
-  }
-  .hero-content { position: relative; z-index: 1; }
+/* PUBS */
+.pub{border-left:2px solid var(--border);padding:.2rem 0 .2rem 1.2rem;margin-bottom:1.5rem;transition:border-color .2s}
+.pub:hover{border-left-color:var(--accent)}
+.pub-t{font-size:14.5px;font-weight:600;line-height:1.5;margin-bottom:.3rem}
+.pub-m{font-family:var(--mono);font-size:11.5px;color:var(--muted);line-height:1.7;margin-bottom:.4rem}
+.pub-m .ok{color:var(--good)}
+.pub-m .rev{color:var(--warn)}
+.pub-d{font-size:13.5px;color:var(--muted);line-height:1.7}
 
-  /* SECTION BASE */
-  section {
-    padding: 5rem 2rem;
-    max-width: 1100px;
-    margin: 0 auto;
-  }
-  .section-label {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--accent);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    margin-bottom: 0.5rem;
-  }
-  h2 {
-    font-size: 2rem;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    margin-bottom: 3rem;
-  }
+/* EXPERIENCE */
+.exp{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.6rem;margin-bottom:1rem}
+.exp-h{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.4rem;margin-bottom:.2rem}
+.exp-r{font-size:1.05rem;font-weight:600}
+.exp-d{font-family:var(--mono);font-size:11.5px;color:var(--dim)}
+.exp-m{font-family:var(--mono);font-size:11.5px;color:var(--accent);margin-bottom:.9rem}
+.exp ul{list-style:none}
+.exp li{color:var(--muted);font-size:13.5px;padding-left:1.1rem;position:relative;margin-bottom:.45rem;line-height:1.7}
+.exp li::before{content:'›';position:absolute;left:0;color:var(--accent)}
 
-  /* STATS BAR */
-  .stats-bar {
-    background: var(--surface);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    padding: 2rem;
-  }
-  .stats-inner {
-    max-width: 1100px; margin: 0 auto;
-    display: grid; grid-template-columns: repeat(4,1fr); gap: 2rem;
-  }
-  .stat { text-align: center; }
-  .stat-num {
-    font-family: var(--mono);
-    font-size: 2.2rem;
-    font-weight: 600;
-    color: var(--accent);
-    display: block;
-  }
-  .stat-label {
-    font-size: 12px;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-top: 0.25rem;
-  }
+/* GRID CARDS */
+.gcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+.gcard{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.4rem;transition:border-color .2s,transform .2s}
+.gcard:hover{border-color:#2B3C5C;transform:translateY(-2px)}
+.gcard h3{font-size:1rem;font-weight:600;margin:.5rem 0 .5rem}
+.gcard p{font-size:13.5px;color:var(--muted);line-height:1.7;margin-bottom:.9rem}
 
-  /* PROJECTS */
-  .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 1.5rem;
-  }
-  .project-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 1.75rem;
-    position: relative;
-    overflow: hidden;
-    transition: border-color 0.2s, transform 0.2s;
-  }
-  .project-card:hover {
-    border-color: var(--accent);
-    transform: translateY(-3px);
-  }
-  .project-card::before {
-    content: '';
-    position: absolute; top: 0; left: 0; right: 0; height: 3px;
-  }
-  .project-card.card-teal::before { background: var(--accent); }
-  .project-card.card-purple::before { background: var(--accent2); }
-  .project-card.card-green::before { background: #10B981; }
+/* SKILLS */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}
+.sk{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.3rem}
+.sk-t{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.11em;text-transform:uppercase;margin-bottom:.9rem}
+.sk-l{font-size:13.5px;color:var(--muted);line-height:1.9}
+.sk-l b{color:var(--text);font-weight:500}
 
-  .project-badge {
-    display: inline-flex; align-items: center; gap: 6px;
-    font-family: var(--mono);
-    font-size: 11px;
-    padding: 4px 10px;
-    border-radius: 4px;
-    margin-bottom: 1rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-  }
-  .badge-teal { background: rgba(0,229,255,0.1); color: var(--accent); border: 1px solid rgba(0,229,255,0.2); }
-  .badge-purple { background: rgba(124,58,237,0.15); color: #A78BFA; border: 1px solid rgba(124,58,237,0.3); }
-  .badge-green { background: rgba(16,185,129,0.1); color: #34D399; border: 1px solid rgba(16,185,129,0.2); }
+/* CONTACT */
+#contact{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:4.5rem 0}
+.c-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.c-h{font-size:2rem;font-weight:600;letter-spacing:-.02em;margin-bottom:.9rem;line-height:1.2}
+.c-s{color:var(--muted);margin-bottom:1.8rem;line-height:1.8;font-size:14.5px}
+.c-links{display:flex;flex-direction:column;gap:.8rem}
+.c-link{display:flex;align-items:center;gap:.75rem;color:var(--text);text-decoration:none;font-size:13.5px;transition:color .2s;word-break:break-all}
+.c-link:hover{color:var(--accent)}
+.c-ico{width:34px;height:34px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.term{background:#050810;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.term-bar{background:var(--surface2);padding:.55rem .9rem;display:flex;gap:7px;border-bottom:1px solid var(--border)}
+.d{width:10px;height:10px;border-radius:50%}
+.dr{background:#FF5F57}.dy{background:#FEBC2E}.dg{background:#28C840}
+.term-b{padding:1.15rem;font-family:var(--mono);font-size:12.5px;line-height:1.95}
+.tp{color:var(--accent)}.tc{color:var(--text)}.to{color:var(--muted)}.th{color:var(--accent2)}
+.cur{display:inline-block;width:7px;height:13px;background:var(--accent);animation:bl 1s step-end infinite;vertical-align:-2px;margin-left:2px}
+@keyframes bl{0%,100%{opacity:1}50%{opacity:0}}
 
-  .project-title {
-    font-size: 1.15rem;
-    font-weight: 600;
-    margin-bottom: 0.75rem;
-    letter-spacing: -0.01em;
-  }
-  .project-desc {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.7;
-    margin-bottom: 1.25rem;
-  }
-  .tech-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-  .tech-tag {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--muted);
-    background: var(--surface2);
-    padding: 3px 10px;
-    border-radius: 4px;
-    border: 1px solid var(--border);
-  }
+footer{text-align:center;padding:2rem 1.5rem;color:var(--dim);font-size:11.5px;font-family:var(--mono);line-height:1.8}
 
-  /* FEATURED PROJECT */
-  .project-card-featured {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 2rem;
-    position: relative;
-    overflow: hidden;
-    margin-bottom: 1.5rem;
-    transition: border-color 0.2s, transform 0.2s;
-  }
-  .project-card-featured:hover {
-    border-color: #10B981;
-    transform: translateY(-3px);
-  }
-  .project-card-featured::before {
-    content: '';
-    position: absolute; top: 0; left: 0; right: 0; height: 3px;
-    background: linear-gradient(90deg, #10B981, #00E5FF, #7C3AED);
-  }
-  .featured-label {
-    display: inline-flex; align-items: center; gap: 6px;
-    font-family: var(--mono); font-size: 11px;
-    padding: 4px 10px; border-radius: 4px;
-    margin-bottom: 1rem; font-weight: 600; letter-spacing: 0.06em;
-    background: rgba(16,185,129,0.1); color: #34D399;
-    border: 1px solid rgba(16,185,129,0.25);
-  }
-  .featured-body {
-    display: grid; grid-template-columns: 1fr auto;
-    gap: 2rem; align-items: start;
-  }
-  .featured-title {
-    font-size: 1.4rem; font-weight: 600;
-    margin-bottom: 0.5rem; letter-spacing: -0.02em;
-  }
-  .featured-subtitle {
-    font-family: var(--mono); font-size: 12px;
-    color: var(--accent); margin-bottom: 0.75rem; letter-spacing: 0.04em;
-  }
-  .featured-desc {
-    color: var(--muted); font-size: 14px;
-    line-height: 1.75; margin-bottom: 1.25rem;
-  }
-  .featured-links { display: flex; gap: 0.75rem; flex-wrap: wrap; }
-  .feat-link {
-    display: inline-flex; align-items: center; gap: 6px;
-    font-size: 13px; font-weight: 500;
-    padding: 0.5rem 1rem; border-radius: 6px;
-    text-decoration: none; transition: opacity 0.2s;
-  }
-  .feat-link:hover { opacity: 0.8; }
-  .feat-link-gh {
-    background: rgba(255,255,255,0.07);
-    border: 1px solid var(--border);
-    color: var(--text);
-  }
-  .feat-link-colab {
-    background: rgba(245,127,23,0.15);
-    border: 1px solid rgba(245,127,23,0.3);
-    color: #FB923C;
-  }
-  .featured-rating {
-    text-align: center;
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 1.25rem 1.5rem;
-    min-width: 130px;
-    flex-shrink: 0;
-  }
-  .rating-num {
-    font-family: var(--mono); font-size: 2.2rem;
-    font-weight: 600; color: #34D399; display: block;
-  }
-  .rating-label { font-size: 11px; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.08em; }
-  .rating-sub { font-size: 11px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
-  .contrib-pills { display: flex; flex-direction: column; gap: 6px; margin-top: 1rem; }
-  .contrib-pill {
-    font-family: var(--mono); font-size: 11px;
-    padding: 5px 10px; border-radius: 4px;
-    border: 1px solid var(--border); color: var(--muted);
-    background: var(--surface2);
-  }
-  .contrib-pill strong { color: var(--text); }
-  @media (max-width: 768px) {
-    .featured-body { grid-template-columns: 1fr; }
-    .featured-rating { display: none; }
-  }
+.fade{opacity:1;transform:none}
+.js .fade{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.js .fade.vis{opacity:1;transform:none}
 
-  /* SKILLS */
-  .skills-layout {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
-  }
-  .skill-group {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 1.5rem;
-  }
-  .skill-group-title {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--accent);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 1.25rem;
-  }
-  .skill-bar-item { margin-bottom: 1rem; }
-  .skill-bar-label {
-    display: flex; justify-content: space-between;
-    font-size: 13px;
-    margin-bottom: 5px;
-    color: var(--text);
-  }
-  .skill-bar-label span { color: var(--muted); font-family: var(--mono); font-size: 11px; }
-  .skill-bar-track {
-    height: 4px;
-    background: var(--surface2);
-    border-radius: 2px;
-    overflow: hidden;
-  }
-  .skill-bar-fill {
-    height: 100%;
-    border-radius: 2px;
-    background: var(--accent);
-    width: 0;
-    transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
-  }
-  .skill-bar-fill.purple { background: var(--accent2); }
-  .skill-bar-fill.green { background: #10B981; }
-
-  /* EXPERIENCE */
-  .exp-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 2rem;
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 0 2rem;
-    align-items: start;
-  }
-  .exp-dot {
-    width: 12px; height: 12px;
-    border-radius: 50%;
-    background: var(--accent);
-    margin-top: 6px;
-    box-shadow: 0 0 12px var(--accent);
-  }
-  .exp-role {
-    font-size: 1.1rem;
-    font-weight: 600;
-    margin-bottom: 0.25rem;
-  }
-  .exp-meta {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--accent);
-    margin-bottom: 1rem;
-    letter-spacing: 0.04em;
-  }
-  .exp-bullets { list-style: none; }
-  .exp-bullets li {
-    color: var(--muted);
-    font-size: 14px;
-    padding-left: 1rem;
-    position: relative;
-    margin-bottom: 0.5rem;
-    line-height: 1.7;
-  }
-  .exp-bullets li::before {
-    content: '›';
-    position: absolute; left: 0;
-    color: var(--accent);
-  }
-
-  /* CERTS */
-  .cert-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1rem;
-  }
-  .cert-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 1.25rem;
-    transition: border-color 0.2s;
-  }
-  .cert-card:hover { border-color: var(--accent); }
-  .cert-icon {
-    font-size: 1.5rem;
-    margin-bottom: 0.75rem;
-  }
-  .cert-name { font-size: 14px; font-weight: 500; margin-bottom: 0.25rem; }
-  .cert-issuer { font-size: 12px; color: var(--muted); font-family: var(--mono); }
-
-  /* CONTACT */
-  #contact-section {
-    background: var(--surface);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    padding: 5rem 2rem;
-  }
-  .contact-inner { max-width: 1100px; margin: 0 auto; }
-  .contact-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: center;
-  }
-  .contact-heading { font-size: 2.2rem; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 1rem; }
-  .contact-sub { color: var(--muted); margin-bottom: 2rem; line-height: 1.8; }
-  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
-  .contact-link {
-    display: flex; align-items: center; gap: 0.75rem;
-    color: var(--text);
-    text-decoration: none;
-    font-size: 14px;
-    transition: color 0.2s;
-  }
-  .contact-link:hover { color: var(--accent); }
-  .contact-link-icon {
-    width: 36px; height: 36px;
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 16px;
-    flex-shrink: 0;
-  }
-  .terminal {
-    background: #0D1117;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    overflow: hidden;
-  }
-  .terminal-bar {
-    background: var(--surface2);
-    padding: 0.6rem 1rem;
-    display: flex; align-items: center; gap: 8px;
-    border-bottom: 1px solid var(--border);
-  }
-  .dot { width: 10px; height: 10px; border-radius: 50%; }
-  .dot-r { background: #FF5F57; }
-  .dot-y { background: #FEBC2E; }
-  .dot-g { background: #28C840; }
-  .terminal-body { padding: 1.25rem; font-family: var(--mono); font-size: 13px; line-height: 1.9; }
-  .t-prompt { color: var(--accent); }
-  .t-cmd { color: var(--text); }
-  .t-out { color: var(--muted); }
-  .t-highlight { color: #A78BFA; }
-  .cursor { display: inline-block; width: 8px; height: 14px; background: var(--accent); animation: blink 1s step-end infinite; vertical-align: -2px; margin-left: 2px; }
-  @keyframes blink { 0%,100%{ opacity:1 } 50%{ opacity:0 } }
-
-  /* FOOTER */
-  footer {
-    text-align: center;
-    padding: 2rem;
-    color: var(--muted);
-    font-size: 12px;
-    font-family: var(--mono);
-    border-top: 1px solid var(--border);
-  }
-
-  /* SCROLL ANIMATIONS */
-  .fade-up {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
-  }
-  .fade-up.visible { opacity: 1; transform: none; }
-
-  @media (max-width: 768px) {
-    .hero-grid { grid-template-columns: 1fr; }
-    .radar-wrap { display: none; }
-    .stats-inner { grid-template-columns: repeat(2,1fr); }
-    .skills-layout { grid-template-columns: 1fr; }
-    .contact-grid { grid-template-columns: 1fr; }
-    .nav-links { display: none; }
-  }
+@media(max-width:860px){
+  .hero-grid{grid-template-columns:1fr;gap:2.5rem}
+  .stats-in{grid-template-columns:repeat(2,1fr);gap:1.6rem}
+  .c-grid{grid-template-columns:1fr;gap:2.2rem}
+  .nav-links{display:none}
+  section{padding:3.5rem 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fade{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<script>document.documentElement.className+=" js";</script>
 
-<nav>
-  <div class="nav-logo">manish_r.ai</div>
+<nav><div class="nav-in">
+  <div class="nav-logo">manish<b>.r</b></div>
   <div class="nav-links">
-    <a href="#projects">Projects</a>
-    <a href="#skills">Skills</a>
+    <a href="#research">Research</a>
+    <a href="#pubs">Publications</a>
     <a href="#experience">Experience</a>
     <a href="#contact">Contact</a>
   </div>
-</nav>
+</div></nav>
 
-<!-- HERO -->
-<div id="hero">
-  <div class="grid-bg"></div>
-  <div class="hero-grid">
-    <div class="hero-content">
-      <p class="eyebrow">// available for internships</p>
-      <h1>Manish R<br><span>AI/ML Engineer</span></h1>
-      <p class="hero-tagline">Final-year CS student specialising in AI & ML. I build production-ready solutions — from a patented agri-tech platform to physics-informed Graph Neural Networks for epidemic modeling. Paper in preparation for IGARSS 2026.</p>
-      <div class="hero-ctas">
-        <a href="mailto:manishrajesh366@gmail.com" class="btn-primary">Get in touch</a>
-        <a href="https://linkedin.com/in/manish-rajesh-2a4153306" class="btn-outline" target="_blank">LinkedIn ↗</a>
-      </div>
-    </div>
-    <div class="radar-wrap">
-      <canvas id="radarCanvas" width="380" height="380"></canvas>
+<div id="hero"><div class="grid-bg"></div><div class="wrap"><div class="hero-grid">
+  <div>
+    <p class="eyebrow">// final-year b.e. · chennai, india</p>
+    <h1>Manish R<br><em>Physics-informed ML</em></h1>
+    <p class="hero-tag">I work on graph neural networks that carry real physical structure, so they hold up on messy sensor and field data rather than only on clean benchmarks.</p>
+    <p class="hero-note">Mostly I care about whether a result survives contact with reality. Three times now that has meant reporting a weaker number than the one I started with.</p>
+    <div class="ctas">
+      <a href="#research" class="btn btn-p">See the research</a>
+      <a href="https://github.com/MANISH362006" target="_blank" rel="noopener" class="btn btn-o">GitHub &#8599;</a>
     </div>
   </div>
-</div>
-
-<!-- STATS -->
-<div class="stats-bar">
-  <div class="stats-inner">
-    <div class="stat fade-up">
-      <span class="stat-num" data-target="3">0</span>
-      <div class="stat-label">Projects Shipped</div>
+  <div class="demo">
+    <div class="demo-head">
+      <span class="demo-title">Graph corruption</span>
+      <span class="demo-sub">drag the slider</span>
     </div>
-    <div class="stat fade-up">
-      <span class="stat-num" data-target="1">0</span>
-      <div class="stat-label">Patent Filed</div>
+    <canvas id="graphCanvas" width="800" height="560"></canvas>
+    <div class="demo-ctrl">
+      <div class="demo-row"><span>Edges rewired</span><b><span id="pctV">0</span>%</b></div>
+      <input type="range" id="corrupt" min="0" max="80" value="0" step="5" aria-label="Percentage of edges rewired">
+      <div class="demo-row" style="margin-top:.5rem"><span>Edge homophily</span><b id="homV">1.00</b></div>
     </div>
-    <div class="stat fade-up">
-      <span class="stat-num" data-target="8">0</span>
-      <div class="stat-label">CGPA</div>
-    </div>
-    <div class="stat fade-up">
-      <span class="stat-num" data-target="5">0</span>
-      <div class="stat-label">Certifications</div>
-    </div>
+    <p class="demo-foot">Homophily is the share of edges joining same-class nodes &mdash; roughly, how much signal the graph still carries. Rewiring destroys it. My final-year project asks a question people skip: once it is gone, does any graph model still beat one that ignores the graph entirely?</p>
   </div>
-</div>
+</div></div></div>
 
-<!-- PROJECTS -->
-<section id="projects">
-  <p class="section-label">// what i've built</p>
-  <h2>Projects</h2>
+<div class="stats"><div class="stats-in">
+  <div class="stat"><span class="stat-n">2</span><div class="stat-l">Papers accepted</div></div>
+  <div class="stat"><span class="stat-n">2</span><div class="stat-l">Under review</div></div>
+  <div class="stat"><span class="stat-n">2</span><div class="stat-l">Patent filings<br>(1 published)</div></div>
+  <div class="stat"><span class="stat-n">8.00</span><div class="stat-l">CGPA / 10</div></div>
+</div></div>
 
-  <!-- FEATURED: PhytoSentinel -->
-  <div class="project-card-featured fade-up">
-    <div class="featured-label">🌿 Research Project · 2026 · Paper in Preparation</div>
-    <div class="featured-body">
-      <div>
-        <div class="featured-title">PhytoSentinel-AESTIN</div>
-        <div class="featured-subtitle">Dynamic Graph Neural Networks for Plant Disease Spread Modeling</div>
-        <p class="featured-desc">
-          Built a physics-informed GNN where the farm connectivity graph is not fixed — it dynamically adapts to wind, humidity, and temperature via DAGCA, a fully differentiable atmospheric graph construction algorithm trained end-to-end. Extended with Bayesian edge uncertainty (Beta-distributed dispersal weights) and connected to epidemic threshold theory via the Next-Generation Matrix formalism to compute R₀ directly from the learned graph.
-        </p>
-        <div class="tech-tags" style="margin-bottom:1.25rem;">
-          <span class="tech-tag">PyTorch Geometric</span>
-          <span class="tech-tag">Graph Neural Networks</span>
-          <span class="tech-tag">Bayesian ML</span>
-          <span class="tech-tag">Epidemic Modeling</span>
-          <span class="tech-tag">Physics-Informed AI</span>
-          <span class="tech-tag">Python 3.10+</span>
-        </div>
-        <div class="featured-links">
-          <a href="https://github.com/MANISH362006/PhytoSentinel-AESTIN" target="_blank" class="feat-link feat-link-gh">
-            ⬡ GitHub Repo ↗
-          </a>
-          <a href="https://colab.research.google.com/github/MANISH362006/PhytoSentinel-AESTIN/blob/main/notebooks/PhytoSentinel_AESTIN_Colab.ipynb#scrollTo=I83RYC347hNl" target="_blank" class="feat-link feat-link-colab">
-            ▶ Run in Colab ↗
-          </a>
-        </div>
-        <div class="contrib-pills" style="margin-top:1.25rem;">
-          <div class="contrib-pill"><strong>DAGCA</strong> — First differentiable graph construction driven by meteorological features for plant disease</div>
-          <div class="contrib-pill"><strong>Bayesian DAGCA</strong> — Beta-distributed uncertainty on pathogen dispersal edges</div>
-          <div class="contrib-pill"><strong>SENR0</strong> — Formal link between learned neural graph and epidemic R₀ via Next-Generation Matrix</div>
-        </div>
-      </div>
-      <div class="featured-rating">
-        <span class="rating-num">6.5</span>
-        <div class="rating-label">/ 10 Rating</div>
-        <div class="rating-sub" style="margin-top:10px;">Workshop-ready</div>
-        <div class="rating-sub">Target: IGARSS 2026</div>
-        <div class="rating-sub" style="margin-top:10px; color:#34D399;">MIT License</div>
-        <div class="rating-sub" style="color:#34D399;">Open Source ✓</div>
-      </div>
+<section id="research"><div class="wrap">
+  <p class="sec-label">// what i'm working on</p>
+  <h2>Research</h2>
+  <p class="sec-intro">Three projects. Each card has a <b style="color:var(--warn);font-weight:500">limitations</b> button, because the parts that did not work are usually the parts worth reading.</p>
+
+  <div class="rcard rc1 fade">
+    <div class="rtop">
+      <span class="pill p-purple">Final-year project</span>
+      <span class="pill p-warn">Paper under double-blind review</span>
+      <span class="pill p-dim">2026</span>
     </div>
-  </div>
-
-  <div class="projects-grid">
-
-    <div class="project-card card-teal fade-up">
-      <div class="project-badge badge-teal">🌾 Patented · 2024</div>
-      <div class="project-title">Direct Market Access for Farmers</div>
-      <p class="project-desc">Platform eliminating middlemen between smallholder farmers and consumers. Built an AI demand forecasting engine to prevent overproduction, dynamic pricing logic, and a conversational chatbot for cart interactions.</p>
-      <div class="tech-tags">
-        <span class="tech-tag">Demand Forecasting</span>
-        <span class="tech-tag">NLP Chatbot</span>
-        <span class="tech-tag">Dynamic Pricing</span>
-        <span class="tech-tag">Python</span>
-      </div>
+    <div class="rtitle">GT-Stress &mdash; evaluation controls for graph models under corruption</div>
+    <div class="rsub">Graph neural networks vs. graph transformers, measured properly</div>
+    <p class="rbody">When a graph gets damaged, which architecture holds up better? People answer this with benchmark tables. The tables are missing two controls. First, a <strong>tuned graph-blind baseline</strong> &mdash; a model that ignores the graph completely. If it beats both architectures, then whichever one "won" won a race they had both already lost, and the comparison says nothing about graph processing. Second, <strong>re-tuning on the corrupted graph</strong>, since hyperparameters picked on a clean graph may simply suit one architecture's damaged regime better.<br><br>Add both controls and published conclusions move. I also audited prior studies in this area and found both controls uncommon, so the paper ships a reporting checklist and the instruments rather than a new architecture. The measurement is the contribution.</p>
+    <div class="tags"><span class="tag">PyTorch Geometric</span><span class="tag">Graph Transformers</span><span class="tag">Multiple-comparison correction</span><span class="tag">Reproducibility</span></div>
+    <div class="rlinks">
+      <button class="disclose" data-t="l1">limitations &#9662;</button>
     </div>
-
-    <div class="project-card card-purple fade-up">
-      <div class="project-badge badge-purple">⚙️ IIT Madras × Walmart · 2024</div>
-      <div class="project-title">Gear Fault Detection ML Model</div>
-      <p class="project-desc">Supervised ML classifier detecting fault types in industrial gears from vibration sensor data. Applied time-series feature engineering, benchmarked multiple classifiers, and presented to IIT Madras & Walmart engineering mentors.</p>
-      <div class="tech-tags">
-        <span class="tech-tag">Predictive Maintenance</span>
-        <span class="tech-tag">Time-Series</span>
-        <span class="tech-tag">Scikit-learn</span>
-        <span class="tech-tag">Feature Engg.</span>
-      </div>
-    </div>
-
-    <div class="project-card card-green fade-up">
-      <div class="project-badge badge-green">📊 Internship · 2025</div>
-      <div class="project-title">Automated Analytics Pipelines</div>
-      <p class="project-desc">Built end-to-end reporting pipelines at Ticktix that replaced manual effort and made weekly metrics accessible to non-technical stakeholders. Analysed user behaviour and sales data to surface product-shaping insights.</p>
-      <div class="tech-tags">
-        <span class="tech-tag">Pandas</span>
-        <span class="tech-tag">SQL</span>
-        <span class="tech-tag">Excel</span>
-        <span class="tech-tag">ETL Pipelines</span>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills">
-  <p class="section-label">// toolkit</p>
-  <h2>Skills</h2>
-  <div class="skills-layout">
-    <div class="skill-group fade-up">
-      <div class="skill-group-title">ML / AI</div>
-      <div class="skill-bar-item">
-        <div class="skill-bar-label">Supervised & Unsupervised Learning <span>90%</span></div>
-        <div class="skill-bar-track"><div class="skill-bar-fill" data-w="90"></div></div>
-      </div>
-      <div class="skill-bar-item">
-        <div class="skill-bar-label">Feature Engineering <span>85%</span></div>
-        <div class="skill-bar-track"><div class="skill-bar-fill" data-w="85"></div></div>
-      </div>
-      <div class="skill-bar-item">
-        <div class="skill-bar-label">Deep Learning <span>75%</span></div>
-        <div class="skill-bar-track"><div class="skill-bar-fill" data-w="75"></div></div>
-      </div>
-      <div class="skill-bar-item">
-        <div class="skill-bar-label">Demand Forecasting <span>80%</span></div>
-        <div class="skill-bar-track"><div class="skill-bar-fill" data-w="80"></div></div>
-      </div>
-    </div>
-    <div class="skill-group fade-up">
-      <div class="skill-group-title">Data & Engineering</div>
-      <div class="skill-bar-item">
-        <div class="skill-bar-label">Python / Pandas / NumPy <span>90%</span></div>
-        <div class="skill-bar-track"><div class="skill-bar-fill purple" data-w="90"></div></div>
-      </div>
-      <div class="skill-bar-item">
-        <div class="skill-bar-label">SQL <span>80%</span></div>
-        <div class="skill-bar-track"><div class="skill-bar-fill purple" data-w="80"></div></div>
-      </div>
-      <div class="skill-bar-item">
-        <div class="skill-bar-label">Google Cloud Platform <span>85%</span></div>
-        <div class="skill-bar-track"><div class="skill-bar-fill green" data-w="85"></div></div>
-      </div>
-      <div class="skill-bar-item">
-        <div class="skill-bar-label">Scikit-learn <span>88%</span></div>
-        <div class="skill-bar-track"><div class="skill-bar-fill purple" data-w="88"></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- EXPERIENCE -->
-<section id="experience">
-  <p class="section-label">// where i've worked</p>
-  <h2>Experience</h2>
-  <div class="exp-card fade-up">
-    <div class="exp-dot"></div>
-    <div>
-      <div class="exp-role">Data Analyst Intern — Ticktix Private Limited</div>
-      <div class="exp-meta">May 2025 – Jun 2025 · On-site, India</div>
-      <ul class="exp-bullets">
-        <li>Analysed user behaviour and sales data using Python (Pandas), SQL, and Excel to surface patterns that directly shaped product decisions.</li>
-        <li>Built automated reporting pipelines that eliminated manual effort, making weekly metrics accessible to non-technical stakeholders.</li>
-        <li>Partnered with the product team to translate data findings into clear, prioritised recommendations.</li>
+    <div class="limits" id="l1">
+      <h4>What this does not establish</h4>
+      <ul>
+        <li>Corruptions are random and controlled, not adversarial attacks.</li>
+        <li>Conclusions are bounded by the benchmarks, corruption types and model implementations actually tested.</li>
+        <li>One operator designed to target homophily directly leaks labels, and survives validation on only one dataset out of five.</li>
+        <li>Nothing here says graph transformers are bad on damaged graphs. It says the usual evidence does not support the claim either way.</li>
       </ul>
     </div>
   </div>
-</section>
 
-<!-- CERTIFICATIONS -->
-<section>
-  <p class="section-label">// credentials</p>
-  <h2>Certifications</h2>
-  <div class="cert-grid">
-    <div class="cert-card fade-up">
-      <div class="cert-icon">☁️</div>
-      <div class="cert-name">Associate Cloud Engineer</div>
-      <div class="cert-issuer">Google Cloud · Certified</div>
+  <div class="rcard rc2 fade">
+    <div class="rtop">
+      <span class="pill p-green">Code public</span>
+      <span class="pill p-dim">2026</span>
     </div>
-    <div class="cert-card fade-up">
-      <div class="cert-icon">🌐</div>
-      <div class="cert-name">Introduction to IoT</div>
-      <div class="cert-issuer">NPTEL</div>
+    <div class="rtitle">PhytoSentinel-AESTIN &mdash; physics-informed GNN for crop-disease spread</div>
+    <div class="rsub">DAGCA: message passing that adapts to the weather</div>
+    <p class="rbody">Predicts which healthy fields become infected within the next few steps. The connections between farms are not a fixed graph &mdash; their weights are a learned function of <strong>wind speed, humidity, wind-direction alignment and distance</strong>, so the effective graph changes with the weather. A Bayesian variant puts a Beta posterior on every dispersal weight, and a spectral diagnostic reads a reproduction-number-style quantity off the learned graph.<br><br>The evaluation is the part I would defend hardest. Scoring happens only on fields that are currently susceptible, so the model cannot win by copying the present state. The strongest result is transfer: train on one dispersal physics, test on a structurally different one, <strong>AUROC 0.93</strong>.</p>
+    <div class="tags"><span class="tag">PyTorch Geometric</span><span class="tag">Bayesian ML</span><span class="tag">SEIR simulation</span><span class="tag">Calibration</span></div>
+    <div class="rlinks">
+      <a class="rlink" href="https://github.com/MANISH362006/PhytoSentinel-AESTIN" target="_blank" rel="noopener">&#9671; Repository &#8599;</a>
+      <button class="disclose" data-t="l2">limitations &#9662;</button>
     </div>
-    <div class="cert-card fade-up">
-      <div class="cert-icon">🔒</div>
-      <div class="cert-name">Privacy & Security in Online Social Media</div>
-      <div class="cert-issuer">NPTEL</div>
-    </div>
-    <div class="cert-card fade-up">
-      <div class="cert-icon">🤖</div>
-      <div class="cert-name">Responsible AI</div>
-      <div class="cert-issuer">NPTEL</div>
-    </div>
-    <div class="cert-card fade-up">
-      <div class="cert-icon">🎯</div>
-      <div class="cert-name">Leadership & Team Effectiveness</div>
-      <div class="cert-issuer">NPTEL</div>
+    <div class="limits" id="l2">
+      <h4>What this does not establish</h4>
+      <ul>
+        <li>Synthetic data only, from a known dispersal kernel. This does not demonstrate real-world generalisation. One real spatial plant-disease dataset is the highest-value next step.</li>
+        <li>In-distribution AUROC is 0.83. The 0.93 is the cross-physics transfer result and should never be quoted as general performance.</li>
+        <li>The spectral readout is a graph-connectivity diagnostic, not a validated epidemiological R-nought.</li>
+        <li>DAGCA's novelty is the domain application and the physics-informed feature design. Edge-conditioned message weighting is itself standard practice.</li>
+        <li>Uncertainty is measured and calibrated, but not yet shown to be decision-useful.</li>
+      </ul>
     </div>
   </div>
-</section>
 
-<!-- CONTACT -->
-<div id="contact-section" id="contact">
-  <div class="contact-inner">
-    <div class="contact-grid">
-      <div class="fade-up">
-        <h2 class="contact-heading">Let's build<br>something together.</h2>
-        <p class="contact-sub">I'm actively looking for internship opportunities in AI/ML, data engineering, and cloud. If you're working on something interesting, I'd love to connect.</p>
-        <div class="contact-links">
-          <a href="mailto:manishrajesh366@gmail.com" class="contact-link">
-            <div class="contact-link-icon">✉️</div>
-            manishrajesh366@gmail.com
-          </a>
-          <a href="tel:+919043351402" class="contact-link">
-            <div class="contact-link-icon">📞</div>
-            +91 90433 51402
-          </a>
-          <a href="https://linkedin.com/in/manish-rajesh-2a4153306" target="_blank" class="contact-link">
-            <div class="contact-link-icon">🔗</div>
-            linkedin.com/in/manish-rajesh-2a4153306
-          </a>
-        </div>
-      </div>
-      <div class="terminal fade-up">
-        <div class="terminal-bar">
-          <div class="dot dot-r"></div>
-          <div class="dot dot-y"></div>
-          <div class="dot dot-g"></div>
-        </div>
-        <div class="terminal-body">
-          <div><span class="t-prompt">$ </span><span class="t-cmd">whoami</span></div>
-          <div class="t-out">Manish R — AI/ML Engineer</div>
-          <br>
-          <div><span class="t-prompt">$ </span><span class="t-cmd">cat education.txt</span></div>
-          <div class="t-out">B.E. CS (AI&ML) · SRM Easwari</div>
-          <div class="t-out">CGPA: <span class="t-highlight">8.00/10</span> · 2023–2027</div>
-          <br>
-          <div><span class="t-prompt">$ </span><span class="t-cmd">ls languages/</span></div>
-          <div class="t-out"><span class="t-highlight">Tamil</span>  English  German</div>
-          <br>
-          <div><span class="t-prompt">$ </span><span class="t-cmd">echo $STATUS</span></div>
-          <div class="t-out"><span class="t-highlight">Open to internships ✓</span></div>
-          <br>
-          <div><span class="t-prompt">$ </span><span class="t-cmd">_</span><span class="cursor"></span></div>
-        </div>
-      </div>
+  <div class="rcard rc3 fade">
+    <div class="rtop">
+      <span class="pill p-warn">Repo private pending patent filing</span>
+      <span class="pill p-dim">2025&ndash;2026</span>
+    </div>
+    <div class="rtitle">PIGNN-MOX-Drift &mdash; long-term drift in metal-oxide gas sensors</div>
+    <div class="rsub">The project where I deleted my own model</div>
+    <p class="rbody">Cheap metal-oxide gas sensors drift over months, which is a large part of why low-cost gas sensing struggles in the field. I set out to fix that with an eight-pillar physics-informed graph neural network.<br><br>On real data it lost. The physics-edge mechanism gave <strong>no advantage over data-driven edges</strong>, and the whole thing was beaten by a one-line normalisation baseline. So I removed it. What survived is smaller, honest, and reproduces across an independent second device family &mdash; which is worth more to me than a flashier result I could not defend.</p>
+    <div class="tags"><span class="tag">Time-series</span><span class="tag">Cross-device validation</span><span class="tag">Regression analysis</span><span class="tag">Predictive maintenance</span></div>
+    <div class="rlinks">
+      <button class="disclose" data-t="l3">limitations &#9662;</button>
+    </div>
+    <div class="limits" id="l3">
+      <h4>Where this actually stands</h4>
+      <ul>
+        <li>The effect size is modest and no downstream benchmark is beaten. Every task on the available data is too easy to be drift-sensitive.</li>
+        <li>The headline graph-neural-network framing was dropped. Describing this as a working physics-informed GNN would be wrong.</li>
+        <li>Repository and method details stay private until a provisional patent is filed. India uses an absolute-novelty standard.</li>
+      </ul>
     </div>
   </div>
-</div>
+</div></section>
+
+<section id="pubs"><div class="wrap">
+  <p class="sec-label">// peer-reviewed &amp; filed</p>
+  <h2>Publications &amp; patents</h2>
+  <p class="sec-intro">Team credits where I am a junior member are labelled as such. Author position is stated wherever I have it.</p>
+
+  <div class="pub fade">
+    <div class="pub-t">GraphSentinel: Graph-Blind Reference Monitoring and Corruption-Type Diagnosis for Deployed Graph Neural Networks</div>
+    <div class="pub-m">Co-inventor (2 of 3) &middot; <span class="ok">Patent application No. 202641136753 A, published</span> &middot; Indian Patent Office, filed 16 Nov 2026, published 20 Nov 2026 (Journal 47/2026)<br>Applicants: Easwari Engineering College &amp; SRM Institute of Science and Technology, Ramapuram</div>
+    <div class="pub-d">Monitors a deployed graph neural network without labels in production: compares it against a graph-blind reference on trusted audit nodes to measure how much the graph is still helping, diagnoses whether a degradation is structural, feature or label corruption, and responds accordingly &mdash; gated by statistical tests so it only acts on significant, persistent change. Published, not yet examined or granted.</div>
+  </div>
+
+  <div class="pub fade">
+    <div class="pub-t">Confidence-Driven Sequential Evidence Acquisition for Industrial Inspection</div>
+    <div class="pub-m">Co-author (4 of 5) &middot; <span class="ok">Accepted, to appear</span> &middot; ARIIA 2026, Dayananda Sagar University &middot; Taylor &amp; Francis proceedings, Scopus-indexed</div>
+    <div class="pub-d">An anomaly detector that gathers more evidence only when it is unsure and stops once it is confident, so accuracy improves without blindly spending compute. The experiments isolate the stopping rule as the source of the gain.</div>
+  </div>
+
+  <div class="pub fade">
+    <div class="pub-t">GeoMemory+: Terrain-Aware Historical Landscape Reconstruction from Satellite Imagery, DEMs &amp; Generative AI</div>
+    <div class="pub-m">Co-author (4 of 10) &middot; <span class="ok">Accepted, to appear</span> &middot; ARIIA 2026, Dayananda Sagar University &middot; Taylor &amp; Francis proceedings, Scopus-indexed</div>
+    <div class="pub-d">Reconstructs historical landscapes from satellite imagery using terrain elevation rather than the image alone, with a per-region estimate of reconstruction uncertainty.</div>
+  </div>
+
+  <div class="pub fade">
+    <div class="pub-t">Where Does the Script Gap Live? Decomposing Retrieval and Generation in Romanized Indian-Language QA</div>
+    <div class="pub-m">Co-author (4 of 6) &middot; <span class="rev">Under review</span> &middot; IEEE INDICON 2026</div>
+    <div class="pub-d">Isolates where romanized-script Indian-language QA actually breaks &mdash; retrieval or generation &mdash; by handing the model the correct native-script passage and varying only the query script. Most of the loss is on the retrieval side, and transliterating the query back recovers much of the rest.</div>
+  </div>
+
+  <div class="pub fade">
+    <div class="pub-t">In-Silico Clinical Trial Simulation for Oncology Protocol Ranking (CVaR + Representation Equity Index)</div>
+    <div class="pub-m">Co-inventor (1 of 7) &middot; <span class="rev">Provisional application</span> &middot; Indian Patent Office, filed June 2026 via Easwari Engineering College</div>
+    <div class="pub-d">Ranks oncology trial protocols by worst-case risk rather than average outcome, treating fair patient-population representation as a hard constraint the model cannot trade away.</div>
+  </div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <p class="sec-label">// where i've worked</p>
+  <h2>Experience</h2>
+
+  <div class="exp fade">
+    <div class="exp-h"><div class="exp-r">ML Engineer Intern &mdash; Ouantum AI Private Limited</div><div class="exp-d">Jul &ndash; Sep 2026</div></div>
+    <div class="exp-m">Remote &middot; BIM-Vision perception pod (2D-to-BIM pipeline)</div>
+    <ul>
+      <li>Trained a YOLOv11 detector to find doors, windows, stairs and fixtures on architectural floor plans (CubiCasa5k, ~1,200 plans), reaching mAP@0.5 of 0.88.</li>
+      <li>Tuned thresholds per class against what each one costs &mdash; recall-first on openings, precision-first on fixtures &mdash; and calibrated the outputs so confidence scores actually mean something (ECE &le; 0.012).</li>
+      <li>Sat it behind a format-agnostic ingest layer, with an MLflow-tracked, contract-defined handoff into the downstream geometry engine.</li>
+    </ul>
+    <div class="rlinks" style="margin-top:1rem"><a class="rlink" href="https://github.com/MANISH362006/bim-vision-role7-symbol-detection" target="_blank" rel="noopener">&#9671; Repository &#8599;</a></div>
+  </div>
+
+  <div class="exp fade">
+    <div class="exp-h"><div class="exp-r">Data Analyst Intern &mdash; Ticktix Private Limited</div><div class="exp-d">May &ndash; Jun 2025</div></div>
+    <div class="exp-m">On-site, India</div>
+    <ul>
+      <li>Dug into user-behaviour and sales data with Python, SQL and Excel, then turned it into a short, prioritised set of recommendations for the product team.</li>
+      <li>Replaced a manual weekly reporting process with an automated pipeline, so non-technical stakeholders stopped waiting on someone to compile numbers by hand.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="sec-label">// earlier work</p>
+  <h2>Other projects</h2>
+  <div class="gcards">
+    <div class="gcard fade">
+      <span class="pill p-green">Agri-tech &middot; 2024</span>
+      <h3>Direct Market Access for Farmers</h3>
+      <p>A platform connecting smallholder farmers straight to buyers, with demand forecasting to curb overproduction, dynamic pricing to lift seller revenue, and a chatbot to keep ordering low-friction. Filed as a provisional patent in 2024; the provisional was never converted, so it stands as a project rather than a patent.</p>
+      <div class="rlinks"><a class="rlink" href="https://youtu.be/J441RwZEOOo" target="_blank" rel="noopener">&#9654; Demo &#8599;</a></div>
+    </div>
+    <div class="gcard fade">
+      <span class="pill p-purple">IIT Madras &times; Walmart &middot; 2024</span>
+      <h3>Gear fault detection</h3>
+      <p>A classifier that identifies gear fault types from vibration-sensor data, built during an IIT Madras and Walmart workshop. Time-series feature engineering, several classifiers benchmarked against each other, presented to mentors from both organisations.</p>
+    </div>
+    <div class="gcard fade">
+      <span class="pill p-dim">National level &middot; 2024</span>
+      <h3>Smart India Hackathon</h3>
+      <p>Reached the national level of Smart India Hackathon 2024. Alongside a run of other inter-college hackathons and challenges &mdash; Convolve 4.0 at IIT Guwahati, TVS Credit EPIC 7.0, HP Power Lab, Tata Imagination Challenge.</p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="sec-label">// toolkit</p>
+  <h2>Skills</h2>
+  <p class="sec-intro">No percentage bars. They would be numbers I made up, and that would be a strange thing to put on this particular website.</p>
+  <div class="skills">
+    <div class="sk fade"><div class="sk-t">Languages</div><div class="sk-l"><b>Python</b> &middot; C &middot; C++ &middot; SQL</div></div>
+    <div class="sk fade"><div class="sk-t">ML / AI</div><div class="sk-l"><b>Graph neural networks</b> &middot; physics-informed models &middot; Bayesian ML &middot; computer vision &middot; time-series &middot; calibration and uncertainty</div></div>
+    <div class="sk fade"><div class="sk-t">Tools</div><div class="sk-l"><b>PyTorch</b> &middot; PyTorch Geometric &middot; Ultralytics (YOLOv11) &middot; MLflow &middot; Pandas &middot; NumPy &middot; Scikit-learn &middot; Git</div></div>
+    <div class="sk fade"><div class="sk-t">Cloud</div><div class="sk-l">Google Cloud Platform &mdash; <b>Associate Cloud Engineer</b>, certified</div></div>
+    <div class="sk fade"><div class="sk-t">Spoken</div><div class="sk-l">Tamil (native) &middot; English (fluent) &middot; German (basic) &middot; Japanese (learning)</div></div>
+    <div class="sk fade"><div class="sk-t">Leadership</div><div class="sk-l">AI &amp; ML Department Student Association, SRM Easwari &mdash; founding <b>Vice President</b>, then <b>Technical Head</b>, now <b>Head of Relations</b>. Ran the department's technical calendar and hosted the college symposium two years running. NSS volunteer since 2023.</div></div>
+  </div>
+</div></section>
+
+<div id="contact"><div class="wrap"><div class="c-grid">
+  <div class="fade">
+    <h2 class="c-h">Let's talk.</h2>
+    <p class="c-s">I'm looking for research internships and a research-focused master's. If you work on graph learning, physics-informed models, or evaluation methodology &mdash; or you think something on this page is wrong &mdash; I'd like to hear from you.</p>
+    <div class="c-links">
+      <a href="mailto:manishrajesh366@gmail.com" class="c-link"><div class="c-ico">&#9993;</div>manishrajesh366@gmail.com</a>
+      <a href="tel:+919043351402" class="c-link"><div class="c-ico">&#9742;</div>+91 90433 51402</a>
+      <a href="https://www.linkedin.com/in/manish-rajesh-2a4153306" target="_blank" rel="noopener" class="c-link"><div class="c-ico">in</div>linkedin.com/in/manish-rajesh-2a4153306</a>
+      <a href="https://github.com/MANISH362006" target="_blank" rel="noopener" class="c-link"><div class="c-ico">&#9671;</div>github.com/MANISH362006</a>
+    </div>
+  </div>
+  <div class="term fade">
+    <div class="term-bar"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div>
+    <div class="term-b">
+      <div><span class="tp">$ </span><span class="tc">whoami</span></div>
+      <div class="to">Manish R &mdash; final-year B.E., CS (AI &amp; ML)</div><br>
+      <div><span class="tp">$ </span><span class="tc">cat education.txt</span></div>
+      <div class="to">SRM Easwari Engineering College, Chennai</div>
+      <div class="to">CGPA <span class="th">8.00/10</span> &middot; 2023&ndash;2027 &middot; Fintech honours</div><br>
+      <div><span class="tp">$ </span><span class="tc">git log --oneline -3</span></div>
+      <div class="to"><span class="th">a7f2c1</span> drop the model that lost to a baseline</div>
+      <div class="to"><span class="th">3d9e84</span> close the leakage trap in the eval</div>
+      <div class="to"><span class="th">11b0fa</span> add the graph-blind control</div><br>
+      <div><span class="tp">$ </span><span class="tc">echo $STATUS</span></div>
+      <div class="to"><span class="th">open to research internships</span><span class="cur"></span></div>
+    </div>
+  </div>
+</div></div></div>
 
 <footer>
-  manish_r — built with code & caffeine · Chennai, India · 2025
+  Built by hand &middot; Chennai, India &middot; 2026<br>
+  Every number on this page is one I can point to a log for.
 </footer>
 
 <script>
-// RADAR CHART
-const canvas = document.getElementById('radarCanvas');
-if (canvas) {
-  const ctx = canvas.getContext('2d');
-  const cx = 190, cy = 190, r = 150;
-  const skills = [
-    { label: 'Python', val: 0.92 },
-    { label: 'ML/AI', val: 0.88 },
-    { label: 'Cloud (GCP)', val: 0.85 },
-    { label: 'SQL', val: 0.80 },
-    { label: 'Deep Learning', val: 0.75 },
-    { label: 'Data Analysis', val: 0.90 },
-  ];
-  const n = skills.length;
-  let progress = 0;
-
-  function getPoint(i, frac, rad) {
-    const angle = (Math.PI * 2 * i / n) - Math.PI / 2;
-    return {
-      x: cx + rad * frac * Math.cos(angle),
-      y: cy + rad * frac * Math.sin(angle)
-    };
-  }
-
-  function draw(prog) {
-    ctx.clearRect(0, 0, 380, 380);
-
-    // Grid rings
-    for (let ring = 1; ring <= 4; ring++) {
-      ctx.beginPath();
-      for (let i = 0; i < n; i++) {
-        const p = getPoint(i, ring / 4, r);
-        i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y);
-      }
-      ctx.closePath();
-      ctx.strokeStyle = 'rgba(30,45,69,0.9)';
-      ctx.lineWidth = 1;
-      ctx.stroke();
-    }
-
-    // Spokes
-    for (let i = 0; i < n; i++) {
-      const p = getPoint(i, 1, r);
-      ctx.beginPath();
-      ctx.moveTo(cx, cy);
-      ctx.lineTo(p.x, p.y);
-      ctx.strokeStyle = 'rgba(30,45,69,0.9)';
-      ctx.lineWidth = 1;
-      ctx.stroke();
-    }
-
-    // Filled area
-    ctx.beginPath();
-    for (let i = 0; i < n; i++) {
-      const p = getPoint(i, skills[i].val * prog, r);
-      i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y);
-    }
-    ctx.closePath();
-    ctx.fillStyle = 'rgba(0,229,255,0.12)';
-    ctx.fill();
-    ctx.strokeStyle = '#00E5FF';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-
-    // Dots
-    for (let i = 0; i < n; i++) {
-      const p = getPoint(i, skills[i].val * prog, r);
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, 5, 0, Math.PI * 2);
-      ctx.fillStyle = '#00E5FF';
-      ctx.fill();
-    }
-
-    // Labels
-    ctx.font = '600 12px Inter, sans-serif';
-    ctx.fillStyle = '#94A3B8';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    for (let i = 0; i < n; i++) {
-      const p = getPoint(i, 1.22, r);
-      ctx.fillText(skills[i].label, p.x, p.y);
-    }
-  }
-
-  function animate() {
-    if (progress < 1) {
-      progress += 0.025;
-      draw(Math.min(progress, 1));
-      requestAnimationFrame(animate);
-    } else {
-      draw(1);
-    }
-  }
-  animate();
-}
-
-// SKILL BARS & COUNTER ANIMATIONS
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-
-      // skill bars
-      entry.target.querySelectorAll('.skill-bar-fill[data-w]').forEach(bar => {
-        bar.style.width = bar.dataset.w + '%';
-      });
-
-      // counters
-      entry.target.querySelectorAll('[data-target]').forEach(el => {
-        const target = parseFloat(el.dataset.target);
-        let start = 0;
-        const step = target / 40;
-        const timer = setInterval(() => {
-          start += step;
-          if (start >= target) { start = target; clearInterval(timer); }
-          el.textContent = Number.isInteger(target) ? Math.floor(start) : start.toFixed(1);
-        }, 30);
-      });
-    }
+(function(){
+  // ---- limitations toggles ----
+  document.querySelectorAll('.disclose').forEach(function(b){
+    b.addEventListener('click',function(){
+      var p=document.getElementById(b.dataset.t);
+      if(!p)return;
+      var open=p.classList.toggle('open');
+      b.innerHTML=open?'limitations \u25B4':'limitations \u25BE';
+      b.style.borderStyle=open?'solid':'dashed';
+    });
   });
-}, { threshold: 0.15 });
 
-document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  // ---- scroll reveal ----
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('vis'); io.unobserve(e.target); } });
+  },{threshold:.12});
+  document.querySelectorAll('.fade').forEach(function(el){ io.observe(el); });
+  window.addEventListener('load',function(){ setTimeout(function(){
+    document.querySelectorAll('.fade:not(.vis)').forEach(function(el){
+      var r=el.getBoundingClientRect();
+      if(r.top < window.innerHeight) el.classList.add('vis');
+    });
+  },400); });
 
-// Also observe stats bar children
-document.querySelectorAll('.stats-inner .stat').forEach(el => observer.observe(el));
+  // ---- interactive graph corruption demo ----
+  var cv=document.getElementById('graphCanvas');
+  if(!cv) return;
+  var ctx=cv.getContext('2d'), W=800, H=560;
+  var COL=['#4FD1C5','#A78BFA','#F6AD55'];
+  var N=44, nodes=[], baseEdges=[], edges=[], pct=0;
+
+  function rnd(a,b){ return a+Math.random()*(b-a); }
+
+  function build(){
+    nodes=[]; baseEdges=[];
+    // three loose class clusters
+    var centers=[[200,170],[600,190],[400,430]];
+    for(var i=0;i<N;i++){
+      var c=i%3, ctr=centers[c], ang=rnd(0,Math.PI*2), rad=rnd(10,150);
+      nodes.push({x:ctr[0]+Math.cos(ang)*rad, y:ctr[1]+Math.sin(ang)*rad*0.8, c:c});
+    }
+    // connect mostly within class -> high homophily
+    for(var a=0;a<N;a++){
+      var cand=[];
+      for(var b=0;b<N;b++){ if(a!==b){
+        var dx=nodes[a].x-nodes[b].x, dy=nodes[a].y-nodes[b].y;
+        cand.push({j:b,d:dx*dx+dy*dy});
+      }}
+      cand.sort(function(p,q){return p.d-q.d;});
+      for(var k=0;k<3;k++){
+        var j=cand[k].j;
+        if(a<j) baseEdges.push([a,j]); else baseEdges.push([j,a]);
+      }
+    }
+    // dedupe
+    var seen={}, out=[];
+    baseEdges.forEach(function(e){ var k=e[0]+'-'+e[1]; if(!seen[k]){seen[k]=1;out.push(e);} });
+    baseEdges=out;
+  }
+
+  function corrupt(p){
+    edges=baseEdges.map(function(e){ return [e[0],e[1]]; });
+    var n=Math.round(edges.length*p/100);
+    var idx=[];
+    for(var i=0;i<edges.length;i++) idx.push(i);
+    for(var i=idx.length-1;i>0;i--){ var r=Math.floor(Math.random()*(i+1)); var t=idx[i]; idx[i]=idx[r]; idx[r]=t; }
+    for(var i=0;i<n;i++){
+      var e=edges[idx[i]];
+      e[1]=Math.floor(Math.random()*N);
+      if(e[1]===e[0]) e[1]=(e[1]+1)%N;
+    }
+  }
+
+  function homophily(){
+    if(!edges.length) return 0;
+    var s=0;
+    edges.forEach(function(e){ if(nodes[e[0]].c===nodes[e[1]].c) s++; });
+    return s/edges.length;
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    edges.forEach(function(e){
+      var A=nodes[e[0]], B=nodes[e[1]], same=A.c===B.c;
+      ctx.beginPath(); ctx.moveTo(A.x,A.y); ctx.lineTo(B.x,B.y);
+      ctx.strokeStyle= same? 'rgba(79,209,197,0.34)' : 'rgba(248,113,113,0.42)';
+      ctx.lineWidth= same? 1.1 : 1.4;
+      ctx.stroke();
+    });
+    nodes.forEach(function(n){
+      ctx.beginPath(); ctx.arc(n.x,n.y,6.5,0,Math.PI*2);
+      ctx.fillStyle=COL[n.c]; ctx.fill();
+      ctx.strokeStyle='#060910'; ctx.lineWidth=2; ctx.stroke();
+    });
+  }
+
+  function render(){
+    corrupt(pct); draw();
+    document.getElementById('pctV').textContent=pct;
+    document.getElementById('homV').textContent=homophily().toFixed(2);
+  }
+
+  build(); render();
+  var sl=document.getElementById('corrupt');
+  sl.addEventListener('input',function(){ pct=+sl.value; render(); });
+  cv.addEventListener('click',function(){ build(); render(); });
+})();
 </script>
 </body>
 </html>
